@@ -139,21 +139,17 @@ greenvisor/
 │           ├── cra_t2125_guide.md     # CRA Canadian tax reference
 │           └── irs_8829_guide.md      # IRS US tax reference
 ├── src/
-│   ├── config.py                      # Environment & path configs (resolves to user workspace)
-│   └── db.py                          # SQLite database engine (for general receipt processing)
+│   └── db.py                          # SQLite database engine & path resolver
 ```
 
 ### 2. User Active Workspace (Your Working Directory)
-When installed, GreenVisor executes within the user's local working directory, reading and organizing tax documents locally:
+When installed, GreenVisor executes within the user's local working directory, reading, organizing, and auditing tax documents locally:
 
 ```text
 your-project-workspace/
-├── Pending/                           # Drop new raw receipts / invoices here
-├── Processed/                         # Audit-ready stored receipts after logging
-├── Duplicates_Archive/                # Duplicate receipt files archived here
-├── Reports/                           # Generated CPA Tax Breakdown reports
-├── profile.md                         # Living memory profile & custom routing rules
-└── receipts.db                        # SQLite database tracking all home office expense claims
+├── Home_Office_Files/                 # Drop raw utility bills, tax bills, mortgage & Wi-Fi statements here
+├── Reports/                           # Generated CPA Tax Breakdown audit reports
+├── profile.md                         # Living memory profile, custom routing rules & Processed Files Audit Trail
 ```
 
 ---

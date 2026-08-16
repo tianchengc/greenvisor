@@ -1,7 +1,13 @@
+import os
 import sqlite3
 from pathlib import Path
 from typing import List, Dict, Any, Optional
-from src.config import DB_PATH, SCHEMA_FILE
+
+# Installed Skill Package & User Workspace Path Resolutions
+SKILL_DIR = Path(__file__).resolve().parent.parent
+USER_WORKSPACE_DIR = Path(os.environ.get("GREENVISOR_WORKSPACE", Path.cwd()))
+DB_PATH = USER_WORKSPACE_DIR / "receipts.db"
+SCHEMA_FILE = SKILL_DIR / "schema.sql"
 
 def get_connection(db_path: Path = DB_PATH) -> sqlite3.Connection:
     """Connects to SQLite database with foreign keys enabled."""

@@ -3,10 +3,10 @@
 ## Business Entities & Profiles
 
 ### 1. Default_Business
-- **Jurisdiction:** CRA_CANADA (or IRS_USA)
+- **Jurisdiction:** [Pending - e.g. CRA_CANADA / IRS_USA]
 - **Status:** ACTIVE
-- **Profile:** Small Business Operations & Consulting
-- **Payment Cards:** N/A
+- **Profile:** [Pending - e.g. Freelance / Small Business Consulting]
+- **Payment Cards:** [Pending]
 - **Categories:**
   - Cost of Goods Sold
   - Operating Expenses
@@ -15,23 +15,30 @@
 ## Home Office Profiles
 
 ### Default_Business Home Office Profile
-- **Tax Jurisdiction:** CRA_CANADA (or IRS_USA)
-- **Property Address:** 100 Main St, Toronto, ON, Canada
-- **Total Property Area:** 2,000 sq ft
-- **Dedicated Office Area:** 300 sq ft
-- **Spatial Business Ratio:** 15.0%
+- **Tax Jurisdiction:** [Pending - e.g. CRA_CANADA / IRS_USA]
+- **Property Address:** [Pending]
+- **Total Property Area:** [Pending - e.g. sq ft]
+- **Dedicated Office Area:** [Pending - e.g. sq ft]
+- **Spatial Business Ratio:** [Pending - %]
 - **Telecom Usage Ratios:**
-  - Home Broadband Wi-Fi: 70.0% Business Use
-  - Mobile Phone: 50.0% Business Use
+  - Home Broadband Wi-Fi: [Pending - % Business Use]
+  - Mobile Phone: [Pending - % Business Use]
 
 ### Annual Home Office Expenses (Notes & Claims)
-- **Mortgage Interest / Rent:** $12,000.00
-- **Property Tax:** $4,000.00
-- **Electricity & Gas Utilities:** $2,400.00
-- **Water Bill:** $800.00
-- **Home Broadband Wi-Fi:** $1,000.00 (70% business split)
-- **Mobile Phone Plan:** $1,200.00 (50% business split)
+- **Mortgage Interest / Rent:** [Pending]
+- **Property Tax:** [Pending]
+- **Electricity & Gas Utilities:** [Pending]
+- **Water Bill:** [Pending]
+- **Home Insurance:** [Pending]
+- **Maintenance & Repairs:** [Pending]
+- **Home Broadband Wi-Fi:** [Pending]
+- **Mobile Phone Plan:** [Pending]
+
+### Processed Files Audit Trail
+| File Name | Category | Period / Date | Extracted Total | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| *e.g. 2025_water_utility_bills.csv* | *Water Utility* | *2025 (6 Bills)* | *$752.82* | *Logged* |
 
 ## Learned Custom Rules
-- Any purchase from Enbridge Gas or BC Hydro defaults to Spatial Indirect Utilities.
-- Rogers / Bell / Xfinity bills default to Telecom Wi-Fi split.
+- [Pending - e.g. Utility provider routing rules]
+
