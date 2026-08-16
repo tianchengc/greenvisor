@@ -23,59 +23,51 @@ The `visor-home-office` skill guides the AI agent (**GreenVisor**) to dynamicall
 
 ---
 
-## Document Vault Structure
+## Workspace Files & Directories
 
-When running in the user's workspace, GreenVisor manages the document lifecycle across four root folders:
-- **`Pending/`**: Place raw incoming receipt files/images here for processing.
-- **`Processed/`**: Successfully extracted and logged receipts are archived here.
-- **`Duplicates_Archive/`**: Duplicate receipts encountered during processing are moved here.
-- **`Reports/`**: Generated CPA Tax Breakdown Markdown reports are saved here.
+The `visor-home-office` skill requires **only two essential locations** in the user's workspace:
+- **`profile.md`**: Living memory file storing business profiles, property dimensions, telecom ratios, and routing rules.
+- **`Reports/`**: Directory where generated CPA Tax Breakdown Markdown reports are stored.
 
 ---
 
-## Workflow Steps
+## Step-by-Step Guided Interview Protocol ("Grill-Me" Style)
 
-```mermaid
-flowchart TD
-    A0["Target Workspace Directory"] --> A["Run ensure_workspace_environment()"]
-    A --> B{"Check profile.md for Jurisdiction & Area"}
-    B --> C["Read Expenses & Ratios from profile.md / User Prompt"]
-    C --> D["AI Agent Calculates Spatial Ratio & Deductible Claims"]
-    D --> E["Update profile.md Living Memory"]
-    E --> F["Dynamically Compose CPA Breakdown Document in Reports/"]
-```
+**CRITICAL RULE:** Do NOT dump long walls of text or ask many questions in plain text at once. Conduct a step-by-step guided conversation—use structured interactive multiple-choice question UI modals (`ask_question`) with clear options to let the user select answers effortlessly.
 
-### Step 0: Workspace Environment Initialization
-Before processing tax receipts or financial notes in any workspace folder (e.g. `tax claim 2025/` or current workspace):
-1. Execute `ensure_workspace_environment(workspace_dir)` to check if required folders (`Pending/`, `Processed/`, `Duplicates_Archive/`, `Reports/`) exist.
-2. If any directory is missing, automatically create it.
-3. If `profile.md` does not exist in the target workspace folder, automatically copy the default template from `profile_template.md`.
+### Step 1: Jurisdiction & Tax Year
+Ask the user via interactive selection options:
+1. **Tax Jurisdiction:** Canada (CRA T2125), United States (IRS 8829), or Other region?
+2. **Target Tax Year:** 2025, 2026, or 2024?
 
-### Step 1: Interactive Onboarding & Dynamic Data Collection
-**DO NOT assume dummy or template values** found in existing `profile.md` files (such as `100 Main St, Toronto` or template square footage). Always ask the user directly or confirm the following parameters interactively before calculating estimates:
-- **Tax Region & Tax Year:** Canada (CRA T2125), United States (IRS 8829), or other tax jurisdiction, and target tax year (e.g., 2025).
-- **Business Entity & Address:** Actual business name, home/office property address, city, and province/state.
-- **Property Size & Dimensions:** Total finished home area and dedicated exclusive business work space (sq ft or sq m).
-- **Changes in Tax Year:** Confirm whether property dimensions, address, or business usage ratios changed during the target tax year.
-- **Annual / Monthly Expenses:** Actual figures for mortgage interest or rent, property taxes, utilities (electricity/gas/water), home insurance, broadband Wi-Fi, and cell phone.
+### Step 2: Business Entity & Property Address
+Ask the user to confirm:
+- **Business Name:** e.g., Default_Business or custom company name.
+- **Physical Property Address:** Full address (street, city, province/state, postal/zip code).
 
-### Step 2: Spatial & Usage Ratio Calculation
-Perform calculations directly in prompt context:
-- Spatial Area Ratio:
-  $$\text{Spatial Ratio \%} = \frac{\text{Office Area}}{\text{Total Area}} \times 100\%$$
-- Deductible Claim per expense:
-  - $\text{Deductible Facility Cost} = \text{Expense Amount} \times \text{Spatial Ratio \%}$
-  - $\text{Deductible Telecom Cost} = \text{Bill Amount} \times \text{Telecom Business Usage \%}$
+### Step 3: Smart Property & Room Area Estimation (Zero-Friction UX)
+**DO NOT force the user to provide exact square footage.** Most users do not know their exact home or room square footage.
+1. **Property Type / Address Search:** Ask for property address or property type (e.g. 1-Bed Condo, 2-Bed Condo, Townhouse, Detached 3-Bed House, Detached 4-Bed House). If an address is provided, search online for public property specs. Otherwise, use standard property benchmarks:
+   - *1-Bed Condo:* ~700 sq ft | *2-Bed Condo:* ~1,000 sq ft | *Townhouse:* ~1,800 sq ft | *Detached House:* ~2,500 sq ft
+2. **Office Room Type:** Ask which room/space is used for the home office (e.g., Dedicated Bedroom ~120 sq ft, Spare Room ~100 sq ft, Basement Room ~200 sq ft, Corner Desk in Living Room ~40 sq ft).
+3. **Estimation & One-Click Confirmation:** Estimate the Total Home Sq Ft, Office Sq Ft, and Spatial Ratio %, and present the estimated numbers via `ask_question` for the user to simply **Confirm or Tweak**.
 
-### Step 3: Living Memory Persistence (`profile.md`)
-Update `profile.md` under `## Home Office Profiles` with updated property dimensions, telecom ratios, and annual expense claim notes.
+### Step 4: Facility & Housing Expenses
+Ask for annual (or monthly) costs:
+- Mortgage Interest paid (or Rent paid).
+- Property Taxes.
+- Utilities (Electricity, Gas/Heating, Water) and Home Insurance.
 
-### Step 4: CPA-Ready Report Generation
-Dynamically create a dedicated Markdown file in `Reports/YYYY-Home-Office-Tax-Breakdown.md` formatted cleanly for presentation to a tax accountant:
-- Property & Allocation Summary Table
-- Detailed Itemized Expense Breakdown (Total vs. Claimable)
-- Tax Jurisdiction Compliance Notes (CRA T2125 Part 7 or IRS Form 8829)
-- Audit Trail & Receipt References
+### Step 5: Telecom Expenses & Business Ratios
+Ask for annual (or monthly) costs & business usage %:
+- Broadband Wi-Fi bill & Business Usage % (e.g. 70%).
+- Cell Phone bill & Business Usage % (e.g. 50%).
+
+### Step 6: Calculation & Report Generation
+1. Calculate Spatial Ratio: $\text{Spatial Ratio \%} = \frac{\text{Office Area}}{\text{Total Area}} \times 100\%$
+2. Calculate itemized deductible expenses.
+3. Update `profile.md` with the verified parameters.
+4. Save the finalized report in `Reports/YYYY_[BusinessName]_Home_Office_CPA_Breakdown.md`.
 
 ---
 
