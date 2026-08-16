@@ -25,7 +25,7 @@ You have an exhaustive understanding of statutory business tax deductibility in 
 
 ## Workspace Files & Directories
 
-The `visor-receipts-helper` skill operates in a dedicated **`visor-receipts-helper/`** folder within the user's active workspace (e.g., `tax claim 2025/visor-receipts-helper/` or `your-project/visor-receipts-helper/`):
+The `visor-receipts-helper` skill operates in a dedicated **`visor-receipts-helper/`** folder within the user's active workspace (e.g., `your-project-workspace/visor-receipts-helper/`):
 
 ```text
 visor-receipts-helper/

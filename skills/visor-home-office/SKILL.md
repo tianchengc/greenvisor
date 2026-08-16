@@ -25,7 +25,7 @@ You are a senior bookkeeper and accountant. You have been working with small bus
 
 ## Workspace Files & Directories
 
-The `visor-home-office` skill operates in a dedicated **`visor-home-office/`** folder within the user's active workspace (e.g. `tax claim 2025/visor-home-office/` or `your-project/visor-home-office/`):
+The `visor-home-office` skill operates in a dedicated **`visor-home-office/`** folder within the user's active workspace (e.g. `your-project-workspace/visor-home-office/`):
 
 ```text
 visor-home-office/
@@ -35,7 +35,7 @@ visor-home-office/
 └── YYYY_[BusinessName]_Home_Office_CPA_Breakdown.pdf # Print-ready PDF Tax Breakdown Report
 ```
 
-Before starting, inspect the directory. If running in a workspace root or tax year folder (e.g. `tax claim 2025/`), check if `visor-home-office/` exists (if not, create it). Ensure `profile.md` exists (if missing, initialize it from `profile_template.md`), and ensure `Home_Office_Files/` directory exists.
+Before starting, inspect the directory. Ensure `visor-home-office/` exists (if not, create it), ensure `profile.md` exists (if missing, initialize it from `profile_template.md`), and ensure `Home_Office_Files/` directory exists.
 
 ---
 
