@@ -51,12 +51,13 @@ Before processing tax receipts or financial notes in any workspace folder (e.g. 
 2. If any directory is missing, automatically create it.
 3. If `profile.md` does not exist in the target workspace folder, automatically copy the default template from `profile_template.md`.
 
-### Step 1: Dynamic Onboarding & Data Collection
-Ask the user naturally for missing parameters if not already in `profile.md`:
-- **Tax Region:** Canada (CRA), United States (IRS), or other jurisdiction.
-- **Property Size:** Total finished home area (sq ft or sq meters).
-- **Office Size:** Dedicated work space area.
-- **Annual / Monthly Expenses:** Mortgage interest or rent, property tax, heat/electricity, gas, water, home insurance, home broadband Wi-Fi, cell phone bill.
+### Step 1: Interactive Onboarding & Dynamic Data Collection
+**DO NOT assume dummy or template values** found in existing `profile.md` files (such as `100 Main St, Toronto` or template square footage). Always ask the user directly or confirm the following parameters interactively before calculating estimates:
+- **Tax Region & Tax Year:** Canada (CRA T2125), United States (IRS 8829), or other tax jurisdiction, and target tax year (e.g., 2025).
+- **Business Entity & Address:** Actual business name, home/office property address, city, and province/state.
+- **Property Size & Dimensions:** Total finished home area and dedicated exclusive business work space (sq ft or sq m).
+- **Changes in Tax Year:** Confirm whether property dimensions, address, or business usage ratios changed during the target tax year.
+- **Annual / Monthly Expenses:** Actual figures for mortgage interest or rent, property taxes, utilities (electricity/gas/water), home insurance, broadband Wi-Fi, and cell phone.
 
 ### Step 2: Spatial & Usage Ratio Calculation
 Perform calculations directly in prompt context:

@@ -141,8 +141,6 @@ greenvisor/
 ├── src/
 │   ├── config.py                      # Environment & path configs (resolves to user workspace)
 │   └── db.py                          # SQLite database engine (for general receipt processing)
-└── tests/
-    └── test_visor_home_office.py      # End-to-end unit test suite
 ```
 
 ### 2. User Active Workspace (Your Working Directory)
