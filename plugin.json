@@ -1,0 +1,12 @@
+{
+  "name": "greenvisor",
+  "version": "1.0.0",
+  "description": "Chill, zero-SaaS capybara accountant AI skill bundle for home business cost estimation, receipt processing, and tax reconciliation (Canada CRA T2125 & US IRS Form 8829).",
+  "author": "tianchengc",
+  "homepage": "https://github.com/tianchengc/greenvisor",
+  "repository": "https://github.com/tianchengc/greenvisor.git",
+  "license": "MIT",
+  "skills": [
+    "skills/visor-home-office"
+  ]
+}
