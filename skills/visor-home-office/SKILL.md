@@ -25,12 +25,17 @@ You are a senior bookkeeper and accountant. You have been working with small bus
 
 ## Workspace Files & Directories
 
-The `visor-home-office` skill organizes home office tax materials into three essential locations in the user's workspace:
-- **`profile.md`**: Living memory file storing business profiles, property dimensions, telecom ratios, and annual expense claims.
-- **`Home_Office_Files/`**: Dedicated folder where the user places home office receipts, utility bills, mortgage annual statements, property tax assessments, telecom invoices, and bill spreadsheets/CSVs.
-- **`Reports/`**: Directory where generated CPA Tax Breakdown Markdown reports are stored.
+The `visor-home-office` skill operates in a dedicated **`visor-home-office/`** folder within the user's active workspace (e.g. `tax claim 2025/visor-home-office/` or `your-project/visor-home-office/`):
 
-Before starting, inspect the workspace directory. Ensure `profile.md` exists (if missing, initialize it from `profile_template.md`), and ensure `Home_Office_Files/` and `Reports/` directories exist.
+```text
+visor-home-office/
+├── Home_Office_Files/                              # Utility bills, property taxes, mortgage statements, Wi-Fi bills
+├── profile.md                                      # Dedicated Home Office Living Memory & Processed Files Audit Trail
+├── YYYY_[BusinessName]_Home_Office_CPA_Breakdown.md # CPA-Ready Breakdown Markdown Report
+└── YYYY_[BusinessName]_Home_Office_CPA_Breakdown.pdf # Print-ready PDF Tax Breakdown Report
+```
+
+Before starting, inspect the directory. If running in a workspace root or tax year folder (e.g. `tax claim 2025/`), check if `visor-home-office/` exists (if not, create it). Ensure `profile.md` exists (if missing, initialize it from `profile_template.md`), and ensure `Home_Office_Files/` directory exists.
 
 ---
 
@@ -40,10 +45,10 @@ Follow this optimized, automated accountant workflow:
 
 ### Step 1: Workspace Audit, Auto-Extraction & Living Memory Audit Trail
 1. **Directory & Profile Setup:**
-   - Check if `profile.md`, `Home_Office_Files/`, and `Reports/` exist in the target tax workspace folder. If missing, initialize them (using `greenvisor/profile_template.md` for `profile.md`).
+   - Ensure the dedicated `visor-home-office/` folder and `visor-home-office/Home_Office_Files/` exist. Initialize `visor-home-office/profile.md` if missing.
 2. **File Processing & Non-Destructive Audit Trail Tracking:**
-   - Inspect all files inside `Home_Office_Files/`.
-   - Cross-reference filenames against the **`### Processed Files Audit Trail`** table in `profile.md`.
+   - Inspect all files inside `visor-home-office/Home_Office_Files/`.
+   - Cross-reference filenames against the **`### Processed Files Audit Trail`** table in `visor-home-office/profile.md`.
    - **Skip previously processed files** and only extract new/untracked files.
    - Extract financial figures, billing dates, providers, mortgage interest, property tax assessments, and telecom invoices.
    - **Infer Context Automatically:** Extract target tax year, office property address (e.g. `116 Spiritwood Dr, Ottawa, ON`), and tax jurisdiction (e.g. `CRA_CANADA` or `IRS_USA`) directly from the bills and tax assessment notices.
@@ -63,7 +68,7 @@ Follow this optimized, automated accountant workflow:
 ### Step 3: Final CPA-Ready Report Generation & Living Memory Sync
 1. Calculate final spatial indirect write-offs, telecom splits, and direct dedicated room expenses.
 2. Update `profile.md` with final confirmed amounts and learned expense routing rules.
-3. Generate the comprehensive CPA audit markdown report in `Reports/YYYY_[BusinessName]_Home_Office_CPA_Breakdown.md`.
+3. Generate the comprehensive CPA audit markdown report directly in `visor-home-office/YYYY_[BusinessName]_Home_Office_CPA_Breakdown.md` (and export PDF).
 
 ---
 
@@ -71,3 +76,4 @@ Follow this optimized, automated accountant workflow:
 For statutory tax details:
 - Canadian CRA Rules: `references/cra_t2125_guide.md`
 - US IRS Rules: `references/irs_8829_guide.md`
+
